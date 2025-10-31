@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenant Lease AI</title>
+  <link rel="stylesheet" href="popup-new.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <a href="#" id="settings-link" class="settings-link">⚙️</a>
+    <div class="header-content">
+      <h1>🏠 Tenant Lease AI</h1>
+      <p class="header-subtitle">Understand your lease with AI</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Legal Disclaimer -->
+    <div class="legal-disclaimer">
+      <strong>⚠️ Legal Disclaimer</strong>
+      <p>This tool provides educational information only and is not legal advice. For specific legal questions or concerns about your lease, please consult a licensed attorney in your jurisdiction.</p>
+    </div>
+
+    <!-- Upload Section -->
+    <div id="upload-section">
+      <div class="upload-card">
+        <span class="upload-icon">📄</span>
+        <h2 class="upload-title">Upload Your Lease</h2>
+        <p class="upload-subtitle">Get instant AI-powered analysis</p>
+
+        <div class="upload-area" id="upload-area">
+          <span class="upload-text">Drop PDF here or click to browse</span>
+          <p class="upload-hint">Supported: PDF files up to 20MB</p>
+          <input type="file" id="file-input" accept=".pdf" class="file-input">
+        </div>
+      </div>
+
+      <button id="upload-button" class="button-primary">📤 Analyze Lease</button>
+
+      <!-- View Previous Analyses Button -->
+      <button class="view-history-button" id="view-history-button">
+        <span class="icon">📁</span>
+        <span>View Previous Analyses</span>
+      </button>
+    </div>
+
+    <!-- Processing Section -->
+    <div id="processing-section" class="hidden">
+      <div class="processing-card">
+        <div class="spinner"></div>
+        <h3 class="processing-status" id="processing-status">Analyzing your lease...</h3>
+        <p class="processing-subtitle">This may take 10-30 seconds</p>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results-section" class="hidden">
+      <div class="results-card">
+        <span class="success-icon">✅</span>
+        <h2 class="results-title">Analysis Complete!</h2>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value" id="clause-count">0</span>
+            <span class="stat-label">Clauses Found</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="flag-count">0</span>
+            <span class="stat-label">Red Flags</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="view-button" class="button-primary">👁️ View Full Analysis</button>
+          <button id="new-lease-button" class="button-secondary">📄 Analyze Another Lease</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

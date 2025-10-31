@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Tenant Lease AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 500px;
+      min-height: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .section p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #0dcaf0;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #555;
+      margin-top: 12px;
+    }
+
+    .success-message {
+      background: #d1f4e0;
+      border-left: 4px solid #28a745;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Settings</h1>
+    <p class="subtitle">Configure your extension preferences</p>
+
+    <!-- API Key Section -->
+    <div class="section">
+      <h3>OpenAI API Key</h3>
+      <p>Your API key is stored locally in Chrome and never shared. <a href="https://platform.openai.com/api-keys" target="_blank" class="link">Get your key here</a>.</p>
+
+      <label for="api-key">API Key</label>
+      <input type="password" id="api-key" placeholder="sk-proj-...">
+
+      <div class="info-box">
+        <strong>🔒 Privacy:</strong> Your key is stored locally on your device and used only to call OpenAI's API directly from your browser. Cost: ~$0.10-0.25 per lease analysis.
+      </div>
+    </div>
+
+    <!-- State Selection -->
+    <div class="section">
+      <h3>Default State</h3>
+      <p>Choose your state for automatic statute loading (can override per-lease).</p>
+
+      <label for="default-state">State</label>
+      <select id="default-state">
+        <option value="auto">Auto-detect from lease</option>
+        <option value="IN">Indiana</option>
+        <option value="CA">California</option>
+        <option value="NY">New York</option>
+        <option value="TX">Texas</option>
+        <option value="FL">Florida</option>
+        <option value="IL">Illinois</option>
+        <option value="MA">Massachusetts</option>
+        <option value="WA">Washington</option>
+        <option value="PA">Pennsylvania</option>
+        <option value="CO">Colorado</option>
+      </select>
+    </div>
+
+    <!-- Privacy Mode -->
+    <div class="section">
+      <h3>Privacy</h3>
+      <label>
+        <input type="checkbox" id="privacy-mode" checked> Keep analysis results cached locally (faster, but stores data in browser)
+      </label>
+    </div>
+
+    <!-- Save Button -->
+    <button class="button" id="save-button">Save Settings</button>
+
+    <div class="success-message" id="success-message">
+      ✅ Settings saved successfully!
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

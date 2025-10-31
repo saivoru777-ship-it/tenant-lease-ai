@@ -1,0 +1,37 @@
+{
+  "state": "California",
+  "code": "CA",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "CA Civ Code § 1954",
+      "title": "Landlord Entry Rights",
+      "summary": "24-hour written notice required for entry, except emergencies. Entry only during business hours.",
+      "category": "entry"
+    },
+    {
+      "citation": "CA Civ Code § 1950.5",
+      "title": "Security Deposit Limits",
+      "summary": "Maximum 2 months' rent (unfurnished) or 3 months' rent (furnished). Must return within 21 days.",
+      "category": "deposits"
+    },
+    {
+      "citation": "CA Civ Code § 1941",
+      "title": "Habitability Standards",
+      "summary": "Landlords must provide weatherproofing, plumbing, heating, electricity, and freedom from vermin.",
+      "category": "habitability"
+    },
+    {
+      "citation": "CA Civ Code § 1942.5",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot increase rent, decrease services, or evict in retaliation for exercising legal rights.",
+      "category": "retaliation"
+    },
+    {
+      "citation": "CA Civ Code § 1946.1",
+      "title": "Just Cause Eviction",
+      "summary": "After 12 months, landlords need just cause to evict. Notice requirements vary by reason.",
+      "category": "termination"
+    }
+  ]
+}

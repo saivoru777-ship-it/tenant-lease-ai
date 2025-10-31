@@ -1,0 +1,31 @@
+{
+  "state": "Florida",
+  "code": "FL",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "FL Stat § 83.53",
+      "title": "Landlord Entry Rights",
+      "summary": "12-hour notice required for entry, except emergencies. Entry only during reasonable hours.",
+      "category": "entry"
+    },
+    {
+      "citation": "FL Stat § 83.49",
+      "title": "Security Deposit Rules",
+      "summary": "Must provide written notice of deposit holding method within 30 days. Return within 15-60 days depending on deductions.",
+      "category": "deposits"
+    },
+    {
+      "citation": "FL Stat § 83.51",
+      "title": "Landlord Maintenance Obligations",
+      "summary": "Must maintain roofs, windows, screens, floors, doors, and all structural components in good repair.",
+      "category": "habitability"
+    },
+    {
+      "citation": "FL Stat § 83.64",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate against tenants who complain to government agencies or exercise rights under law.",
+      "category": "retaliation"
+    }
+  ]
+}

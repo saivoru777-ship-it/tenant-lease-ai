@@ -1,0 +1,31 @@
+{
+  "state": "New York",
+  "code": "NY",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "RPL § 235-f",
+      "title": "Landlord Entry Rights",
+      "summary": "Reasonable notice required for entry. Courts interpret 'reasonable' as 24-48 hours in non-emergencies.",
+      "category": "entry"
+    },
+    {
+      "citation": "GOL § 7-103",
+      "title": "Security Deposit Limits",
+      "summary": "Maximum one month's rent. Must be held in separate account and returned within 14 days of move-out.",
+      "category": "deposits"
+    },
+    {
+      "citation": "RPL § 235-b",
+      "title": "Warranty of Habitability",
+      "summary": "Implied warranty that apartment is fit for human habitation and meets all building codes.",
+      "category": "habitability"
+    },
+    {
+      "citation": "RPAPL § 223-b",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate within 6 months of tenant complaint or organizing activity.",
+      "category": "retaliation"
+    }
+  ]
+}

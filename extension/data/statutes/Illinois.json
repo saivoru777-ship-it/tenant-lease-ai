@@ -1,0 +1,25 @@
+{
+  "state": "Illinois",
+  "code": "IL",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "765 ILCS 705/1",
+      "title": "Security Deposit Return Act",
+      "summary": "Landlords must return deposits within 30-45 days with itemized statement. Interest required in some cities.",
+      "category": "deposits"
+    },
+    {
+      "citation": "765 ILCS 720/1",
+      "title": "Landlord Entry Rights",
+      "summary": "Reasonable notice required. Chicago ordinance specifies 2 days for most entries.",
+      "category": "entry"
+    },
+    {
+      "citation": "735 ILCS 5/9-209",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate within 12 months of protected activity (complaints, organizing, etc.).",
+      "category": "retaliation"
+    }
+  ]
+}

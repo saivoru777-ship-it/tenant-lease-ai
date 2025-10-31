@@ -1,0 +1,31 @@
+{
+  "state": "Massachusetts",
+  "code": "MA",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "MGL c. 186 § 15B",
+      "title": "Security Deposit Limits",
+      "summary": "Maximum one month's rent. Must be held in separate escrow account. Return within 30 days with itemized list.",
+      "category": "deposits"
+    },
+    {
+      "citation": "MGL c. 186 § 14",
+      "title": "Habitability Requirements",
+      "summary": "Apartments must have working heat, hot water, and be free of insects, rodents, and lead paint hazards.",
+      "category": "habitability"
+    },
+    {
+      "citation": "MGL c. 186 § 18",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate within 6 months of tenant reporting violations or joining tenant organization.",
+      "category": "retaliation"
+    },
+    {
+      "citation": "MGL c. 239 § 2A",
+      "title": "Eviction Notice Requirements",
+      "summary": "14-day notice for non-payment. 30 days for lease termination (no cause). Just cause required in some cities.",
+      "category": "termination"
+    }
+  ]
+}

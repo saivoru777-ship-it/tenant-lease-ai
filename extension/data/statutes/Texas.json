@@ -1,0 +1,31 @@
+{
+  "state": "Texas",
+  "code": "TX",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "TX Prop Code § 92.0081",
+      "title": "Landlord Entry Rights",
+      "summary": "No statutory notice requirement, but lease must specify reasonable times/notice for entry.",
+      "category": "entry"
+    },
+    {
+      "citation": "TX Prop Code § 92.103",
+      "title": "Security Deposit Return",
+      "summary": "Deposits must be returned within 30 days with itemized deductions. Late return = tenant may sue.",
+      "category": "deposits"
+    },
+    {
+      "citation": "TX Prop Code § 92.052",
+      "title": "Landlord Repair Duties",
+      "summary": "Landlords must make repairs affecting physical health or safety within reasonable time after notice.",
+      "category": "habitability"
+    },
+    {
+      "citation": "TX Prop Code § 92.331",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate within 6 months of tenant complaint or exercise of rights.",
+      "category": "retaliation"
+    }
+  ]
+}

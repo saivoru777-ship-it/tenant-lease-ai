@@ -1,0 +1,31 @@
+{
+  "state": "Colorado",
+  "code": "CO",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "CRS § 38-12-1003",
+      "title": "Security Deposit Return",
+      "summary": "Must return within 30-60 days depending on deductions. Must provide itemized statement with deductions.",
+      "category": "deposits"
+    },
+    {
+      "citation": "CRS § 38-12-503",
+      "title": "Habitability Standards",
+      "summary": "Landlords must maintain structural integrity, working utilities, and safe conditions. Tenants can repair-and-deduct.",
+      "category": "habitability"
+    },
+    {
+      "citation": "CRS § 38-12-509",
+      "title": "Landlord Entry Rights",
+      "summary": "Reasonable notice required (generally interpreted as 24 hours). Entry only at reasonable times.",
+      "category": "entry"
+    },
+    {
+      "citation": "CRS § 38-12-509",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate against tenants who exercise legal rights or report code violations.",
+      "category": "retaliation"
+    }
+  ]
+}

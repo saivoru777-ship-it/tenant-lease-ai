@@ -1,0 +1,31 @@
+{
+  "state": "Washington",
+  "code": "WA",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "RCW 59.18.150",
+      "title": "Landlord Entry Rights",
+      "summary": "2-day written notice required for entry, except emergencies. Entry only at reasonable times.",
+      "category": "entry"
+    },
+    {
+      "citation": "RCW 59.18.270",
+      "title": "Security Deposit Return",
+      "summary": "Must return within 30 days with itemized statement. Late return may result in double damages.",
+      "category": "deposits"
+    },
+    {
+      "citation": "RCW 59.18.060",
+      "title": "Habitability Standards",
+      "summary": "Landlords must maintain weatherproof structure, working utilities, and compliance with health codes.",
+      "category": "habitability"
+    },
+    {
+      "citation": "RCW 59.18.240",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate within 90 days of tenant complaint or exercise of rights.",
+      "category": "retaliation"
+    }
+  ]
+}

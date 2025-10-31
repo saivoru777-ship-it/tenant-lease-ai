@@ -1,0 +1,25 @@
+{
+  "state": "Pennsylvania",
+  "code": "PA",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "68 Pa. Stat. § 250.512",
+      "title": "Security Deposit Limits",
+      "summary": "First year: 2 months rent max. After first year: 1 month max. Must return within 30 days with itemized list.",
+      "category": "deposits"
+    },
+    {
+      "citation": "35 P.S. § 1700-1",
+      "title": "Habitability - Clean Indoor Air",
+      "summary": "Landlords must ensure premises meet health and safety standards. Philadelphia has additional warranty of habitability.",
+      "category": "habitability"
+    },
+    {
+      "citation": "68 Pa. Stat. § 250.205",
+      "title": "Landlord Entry (Philadelphia)",
+      "summary": "Philadelphia requires reasonable notice. State law does not specify, but courts generally require notice.",
+      "category": "entry"
+    }
+  ]
+}

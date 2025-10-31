@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lease Analysis</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🏠 Lease Analysis</h1>
+      <button id="close-panel" class="icon-button">✕</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="flags">Red Flags</button>
+      <button class="tab" data-tab="compare">Compare</button>
+      <button class="tab" data-tab="ask">Ask</button>
+      <button class="tab" data-tab="export">Export</button>
+    </div>
+
+    <!-- Summary Tab -->
+    <div class="tab-content active" id="summary-tab">
+      <!-- Lease Selector -->
+      <div class="section" style="padding: 16px; margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #333;">
+          Select Lease to View
+        </label>
+        <select id="lease-selector" class="lease-select" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px;">
+          <option value="">Loading leases...</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <h2>Current Lease: <span id="current-lease-name">--</span></h2>
+
+        <div class="info-grid">
+          <div class="info-item" style="grid-column: 1 / -1;">
+            <span class="label">🏠 Property Address</span>
+            <span class="value" id="property-address">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">📅 Lease Term</span>
+            <span class="value" id="lease-term">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">💵 Monthly Rent</span>
+            <span class="value" id="rent-amount">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">🔒 Security Deposit</span>
+            <span class="value" id="deposit-amount">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">⏱️ Late Fee</span>
+            <span class="value" id="late-fee">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">📍 Location</span>
+            <span class="value" id="location">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">⚖️ Jurisdiction</span>
+            <span class="value" id="jurisdiction">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Lease Overview</h2>
+        <p class="summary-text" id="summary-text">Loading...</p>
+      </div>
+
+      <div class="section">
+        <h2>Key Clauses</h2>
+        <div id="clauses-list" class="clauses-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Red Flags Tab -->
+    <div class="tab-content" id="flags-tab">
+      <div class="section">
+        <h2>Potential Issues</h2>
+        <p class="subtitle">We found <span id="flag-count-text">0</span> items worth reviewing</p>
+        <div id="flags-list" class="flags-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📚 Educational Only</strong>
+        <p>This analysis is for educational purposes, not legal advice. Consult a local tenant attorney or advocacy organization for specific legal questions.</p>
+      </div>
+    </div>
+
+    <!-- NEW: Compare Tab -->
+    <div class="tab-content" id="compare-tab">
+      <div class="section">
+        <h2>Compare Leases</h2>
+        <p class="subtitle">Select leases to compare side-by-side</p>
+
+        <div id="lease-selector" class="lease-selector">
+          <div class="selector-group">
+            <label>Lease A:</label>
+            <select id="lease-a-select" class="lease-select">
+              <option value="">Select a lease...</option>
+            </select>
+          </div>
+
+          <div class="selector-group">
+            <label>Lease B:</label>
+            <select id="lease-b-select" class="lease-select">
+              <option value="">Select a lease...</option>
+            </select>
+          </div>
+
+          <button id="compare-button" class="button-primary">Compare Leases</button>
+        </div>
+
+        <!-- Comparison Results -->
+        <div id="comparison-results" class="comparison-results hidden">
+          <h3>Comparison Results</h3>
+          <div class="comparison-grid">
+            <div class="comparison-column">
+              <h4 id="lease-a-name">Lease A</h4>
+              <div id="lease-a-details"></div>
+            </div>
+            <div class="comparison-column">
+              <h4 id="lease-b-name">Lease B</h4>
+              <div id="lease-b-details"></div>
+            </div>
+          </div>
+
+          <div class="comparison-insights">
+            <h4>Key Differences</h4>
+            <div id="comparison-insights-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ask Tab -->
+    <div class="tab-content" id="ask-tab">
+      <div class="section">
+        <h2>Ask Questions</h2>
+        <p class="subtitle">Chat with AI about your lease</p>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="message assistant">
+            <strong>🤖 Assistant:</strong>
+            <p>Hi! I've analyzed your lease. Ask me anything about your rights, obligations, or specific clauses.</p>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <input type="text" id="question-input" placeholder="E.g., Can my landlord enter without notice?" class="chat-input">
+          <button id="send-question" class="send-button">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Tab -->
+    <div class="tab-content" id="export-tab">
+      <div class="section">
+        <h2>Export Analysis</h2>
+        <p class="subtitle">Download your results for safekeeping</p>
+
+        <div class="export-options">
+          <button class="export-button" id="export-text">
+            <span class="icon">📄</span>
+            <span>Download as Text</span>
+          </button>
+          <button class="export-button" id="export-json">
+            <span class="icon">📊</span>
+            <span>Download as JSON</span>
+          </button>
+          <button class="export-button" id="copy-summary">
+            <span class="icon">📋</span>
+            <span>Copy Summary</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Share with Others</h2>
+        <p class="subtitle">Your lease data stays private. Only share what you choose.</p>
+        <textarea id="shareable-summary" class="shareable-text" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

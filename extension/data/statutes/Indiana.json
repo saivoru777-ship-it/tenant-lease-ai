@@ -1,0 +1,31 @@
+{
+  "state": "Indiana",
+  "code": "IN",
+  "last_updated": "2025-01-15",
+  "sections": [
+    {
+      "citation": "IC 32-31-5-6",
+      "title": "Landlord Entry Rights",
+      "summary": "Landlords must give reasonable notice (24 hours presumed reasonable) before entering, except in emergencies.",
+      "category": "entry"
+    },
+    {
+      "citation": "IC 32-31-5-4",
+      "title": "Security Deposit Return",
+      "summary": "Deposits must be returned within 45 days with itemized deductions, if any.",
+      "category": "deposits"
+    },
+    {
+      "citation": "IC 32-31-8-5",
+      "title": "Habitability Requirements",
+      "summary": "Landlords must maintain safe, habitable conditions including working plumbing, heating, and electrical systems.",
+      "category": "habitability"
+    },
+    {
+      "citation": "IC 32-31-3-12",
+      "title": "Retaliation Prohibited",
+      "summary": "Landlords cannot retaliate against tenants who report code violations or exercise legal rights.",
+      "category": "retaliation"
+    }
+  ]
+}
