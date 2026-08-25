@@ -225,7 +225,7 @@ git push origin gh-pages
 ```
 
 **Your site will be at:**
-`https://yourusername.github.io/tenant-lease-ai/`
+`https://saivoru777-ship-it.github.io/tenant-lease-ai/`
 
 ### Update Landing Page
 
@@ -374,7 +374,7 @@ After extension is published, update `index.html`:
 
 ## Getting Help
 
-- **Technical Issues:** [GitHub Issues](https://github.com/yourusername/tenant-lease-ai/issues)
+- **Technical Issues:** [GitHub Issues](https://github.com/saivoru777-ship-it/tenant-lease-ai/issues)
 - **Store Listing:** [Chrome Web Store Support](https://support.google.com/chrome_webstore/contact/one_stop_support)
 - **General Questions:** [Email](mailto:your@email.com)
 

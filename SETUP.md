@@ -267,7 +267,7 @@ netlify deploy --prod
 
 ## Support
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/tenant-lease-ai/issues)
+- **Issues:** [GitHub Issues](https://github.com/saivoru777-ship-it/tenant-lease-ai/issues)
 - **Questions:** See [README.md](./README.md)
 - **Contributing:** Pull requests welcome!
 

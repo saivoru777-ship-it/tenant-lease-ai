@@ -80,7 +80,7 @@ Automatically identifies **68+ concerning patterns** including:
 ### Manual Installation (Development)
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/tenant-lease-ai.git
+git clone https://github.com/saivoru777-ship-it/tenant-lease-ai.git
 cd tenant-lease-ai
 
 # 2. Get an OpenAI API key from https://platform.openai.com/api-keys
@@ -347,7 +347,7 @@ Includes expertise in: Python, Java, AWS Cloud, Docker/Kubernetes, Cybersecurity
 **Pretham Voruganti**
 - 📧 Email: prethamvoruganti@gmail.com
 - 💼 LinkedIn: [linkedin.com/in/yourprofile](#)
-- 🐙 GitHub: [@yourusername](#)
+- 🐙 GitHub: [@saivoru777-ship-it](https://github.com/saivoru777-ship-it)
 
 **Support:**
 - 🐛 Issues: [GitHub Issues](../../issues)
