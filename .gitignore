@@ -70,3 +70,6 @@ uploads/
 *.pem
 *.key
 secrets/
+
+# Packaged extension builds (attached to GitHub Releases instead)
+tenant-lease-ai-v*.zip
