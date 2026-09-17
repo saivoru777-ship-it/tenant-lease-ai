@@ -1,0 +1,9 @@
+{
+  "name": "tenant-lease-ai",
+  "version": "1.0.3",
+  "private": true,
+  "description": "Chrome extension that analyzes rental leases for red flags and state-law conflicts",
+  "scripts": {
+    "test": "node tests/extraction.test.js"
+  }
+}

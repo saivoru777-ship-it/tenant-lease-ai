@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tenant Lease AI",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Understand your lease with AI. Get instant analysis, red flags, and answers backed by local tenant laws.",
   "permissions": [
     "storage",
@@ -32,8 +32,13 @@
   "options_page": "settings.html",
   "web_accessible_resources": [
     {
-      "resources": ["data/statutes/*.json", "lib/*.js"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "data/statutes/*.json",
+        "lib/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "content_security_policy": {

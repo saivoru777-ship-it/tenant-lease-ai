@@ -178,9 +178,39 @@ function renderAnalysis() {
       'PA': 'Pennsylvania', 'CO': 'Colorado'
     };
     const stateName = stateNames[stateCode] || stateCode || 'Unknown';
-    const jurisdictionText = `${stateName} Tenant Law`;
+
+    // Show whether statutory context was actually applied. Previously a failed
+    // statute load returned an empty array and the UI still read
+    // "<State> Tenant Law", so "we could not load the law" looked exactly like
+    // "the law raised no issues".
+    const statutes = currentAnalysis.statutes;
+    let jurisdictionText = `${stateName} Tenant Law`;
+    let statusNote = '';
+
+    if (statutes && statutes.loaded) {
+      jurisdictionText = `${stateName} Tenant Law (${statutes.sectionCount} sections applied)`;
+    } else if (statutes) {
+      const reasons = {
+        jurisdiction_not_detected:
+          'Could not determine the state from this lease — no state law was applied.',
+        state_not_covered:
+          `No statute pack for ${stateName} yet — no state law was applied.`,
+        load_failed:
+          'State law failed to load — findings below are not checked against statute.'
+      };
+      statusNote = reasons[statutes.reason] || 'No state law was applied.';
+      jurisdictionText = `${stateName} — no statutes applied`;
+    }
+
     jurisdictionElem.innerHTML = jurisdictionText;
-    console.log('Updated jurisdiction to:', jurisdictionText);
+
+    const noteElem = document.getElementById('statute-warning');
+    if (noteElem) {
+      noteElem.textContent = statusNote;
+      noteElem.style.display = statusNote ? 'block' : 'none';
+    }
+
+    console.log('Updated jurisdiction to:', jurisdictionText, statusNote || '');
   }
 
   const summaryElem = document.getElementById('summary-text');

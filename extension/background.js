@@ -81,8 +81,10 @@ async function handleLeaseAnalysis(data) {
     // Step 3: Load relevant statutes
     console.log('BACKGROUND: Step 3 - Loading statutes for', jurisdiction.state);
     updateStatus('Loading tenant laws...');
-    const statutes = await loadStatutes(jurisdiction.state);
-    console.log('BACKGROUND: Loaded', statutes.length, 'statutes');
+    const statuteResult = await loadStatutes(jurisdiction.state);
+    const statutes = statuteResult.sections;
+    console.log('BACKGROUND: Loaded', statutes.length, 'statutes',
+                statuteResult.loaded ? '' : `(not loaded: ${statuteResult.reason})`);
 
     // Step 4: Analyze with AI
     console.log('BACKGROUND: Step 4 - Calling OpenAI API...');
@@ -101,6 +103,12 @@ async function handleLeaseAnalysis(data) {
       fileName,
       uploadDate: new Date().toISOString(),
       jurisdiction,
+      statutes: {
+        loaded: statuteResult.loaded,
+        sectionCount: statutes.length,
+        reason: statuteResult.reason,
+        state: jurisdiction.state
+      },
       summary: analysis.summary,
       clauses: analysis.clauses,
       facts: analysis.facts,
@@ -372,15 +380,60 @@ function detectJurisdiction(text) {
   };
 }
 
-// Load statute pack for state
+/**
+ * Two-letter state code -> statute pack filename.
+ *
+ * detectJurisdiction yields a code ("IN"); the packs are named for the state
+ * ("Indiana.json"). Without this map every fetch 404'd and loadStatutes
+ * silently returned [], so analyses ran with no statutory context and the UI
+ * had no way to tell that apart from a clean lease.
+ */
+const STATUTE_FILES = {
+  IN: 'Indiana',
+  CA: 'California',
+  NY: 'NewYork',
+  TX: 'Texas',
+  FL: 'Florida',
+  IL: 'Illinois',
+  MA: 'Massachusetts',
+  WA: 'Washington',
+  PA: 'Pennsylvania',
+  CO: 'Colorado'
+};
+
+/**
+ * Load the statute pack for a state code.
+ *
+ * Returns the outcome rather than a bare array so callers can distinguish
+ * "no statutes apply" from "we could not load the statutes", and surface the
+ * difference to the user.
+ *
+ * @param {string} state two-letter code, or "Unknown"
+ * @returns {Promise<{sections: Array, loaded: boolean, reason: string|null}>}
+ */
 async function loadStatutes(state) {
+  if (!state || state === 'Unknown') {
+    return { sections: [], loaded: false, reason: 'jurisdiction_not_detected' };
+  }
+
+  const fileName = STATUTE_FILES[state];
+  if (!fileName) {
+    console.warn(`No statute pack available for ${state}`);
+    return { sections: [], loaded: false, reason: 'state_not_covered' };
+  }
+
   try {
-    const response = await fetch(chrome.runtime.getURL(`data/statutes/${state}.json`));
+    const response = await fetch(chrome.runtime.getURL(`data/statutes/${fileName}.json`));
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} for ${fileName}.json`);
+    }
     const data = await response.json();
-    return data.sections || [];
+    const sections = data.sections || [];
+    console.log(`Loaded ${sections.length} statute sections for ${state} (${fileName}.json)`);
+    return { sections, loaded: true, reason: null };
   } catch (error) {
     console.error(`Could not load statutes for ${state}:`, error);
-    return [];
+    return { sections: [], loaded: false, reason: 'load_failed' };
   }
 }
 
@@ -515,6 +568,28 @@ ${statuteText}
 REMEMBER: Extract ONLY real data from the actual lease text above. Use null for missing information. NO placeholders!`;
 }
 
+/**
+ * Parse a dollar amount out of free text.
+ *
+ * The previous pattern was /\$?(\d+)/, which stops at the first non-digit:
+ * "$1,200" parsed as 1, so a $50 late fee computed as 5000% of rent and
+ * tripped the potentially_unlawful threshold. Handles thousands separators,
+ * decimals, and amounts written with surrounding words.
+ *
+ * @param {string} text e.g. "$1,200.00 per month"
+ * @returns {number|null} 1200 for the example above, null if no amount found
+ */
+function parseMoney(text) {
+  if (typeof text !== 'string') return null;
+
+  // Digits with optional comma groups and optional cents.
+  const match = text.match(/\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)/);
+  if (!match) return null;
+
+  const value = parseFloat(match[1].replace(/,/g, ''));
+  return Number.isFinite(value) ? value : null;
+}
+
 // Detect red flags (IMPROVED VERSION)
 function detectRedFlags(analysis, statutes) {
   const flags = [];
@@ -522,12 +597,10 @@ function detectRedFlags(analysis, statutes) {
 
   // 1. Check late fees (ENHANCED)
   if (analysis.facts.late_fee) {
-    const lateFeeMatch = analysis.facts.late_fee.match(/\$?(\d+)/);
-    const rentMatch = analysis.facts.rent_amount?.match(/\$?(\d+)/);
+    const lateFee = parseMoney(analysis.facts.late_fee);
+    const rent = parseMoney(analysis.facts.rent_amount);
 
-    if (lateFeeMatch && rentMatch) {
-      const lateFee = parseFloat(lateFeeMatch[1]);
-      const rent = parseFloat(rentMatch[1]);
+    if (lateFee !== null && rent !== null && rent > 0) {
       const ratio = lateFee / rent;
 
       if (ratio > 0.50) {
@@ -549,12 +622,10 @@ function detectRedFlags(analysis, statutes) {
 
   // 2. Check security deposit
   if (analysis.facts.security_deposit && analysis.facts.rent_amount) {
-    const depositMatch = analysis.facts.security_deposit.match(/\$?(\d+)/);
-    const rentMatch = analysis.facts.rent_amount.match(/\$?(\d+)/);
+    const deposit = parseMoney(analysis.facts.security_deposit);
+    const rent = parseMoney(analysis.facts.rent_amount);
 
-    if (depositMatch && rentMatch) {
-      const deposit = parseFloat(depositMatch[1]);
-      const rent = parseFloat(rentMatch[1]);
+    if (deposit !== null && rent !== null && rent > 0) {
       const months = deposit / rent;
 
       if (months > 2) {
